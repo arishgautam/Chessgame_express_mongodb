@@ -1,0 +1,37 @@
+<nav class="w-full bg-zinc-800 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+
+        <!-- Logo -->
+      <a href="/" class="flex flex-col leading-tight">
+    <span class="flex items-center gap-2 text-xl font-extrabold text-white">
+        ♙ALKERI
+    </span>
+    <span class="text-[10px] text-gray-400 tracking-wide">
+        Think Beyond the Board
+    </span>
+</a>
+
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex space-x-6 items-center">
+
+            <a href="/" class="hover:text-gray-300">Home</a>
+
+            <% if (user) { %>
+                <img src="/images/defaultImage.png"
+                     class="w-8 h-8 rounded-full object-cover border">
+
+                <a href="/user/logout"
+                   class="px-4 py-1 bg-red-500 rounded hover:bg-red-600">
+                   Logout
+                </a>
+            <% } else { %>
+                <a href="/user/login" class="px-4 py-1 bg-blue-500 rounded hover:bg-blue-600">Login</a>
+                <a href="/user/signup"
+                   class="px-4 py-1 bg-blue-500 rounded hover:bg-blue-600">
+                   Sign Up
+                </a>
+            <% } %>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-white">
+
+    <!-- Navbar -->
+    <%- include("partials/navbar") %>
+
+    <!-- Main Hero Section -->
+    <div class="w-full h-[90vh] flex flex-col items-center justify-center text-center px-4">
+
+        <!-- Chess Image -->
+        <img 
+            src="/images/cheesimage.png"
+     class="card-img-top"
+            alt="Chess Board">
+
+        <h1 class="text-4xl font-bold mb-4">Welcome to Chess Game ♟️</h1>
+
+        <p class="text-gray-300 mb-8">
+            Play real-time chess with your friends or watch live matches.
+        </p>
+
+        <!-- Buttons -->
+        <div class="flex gap-6">
+            <% if (user) { %>
+                <!-- Logged-in users -->
+                <a href="/play"
+                   class="px-8 py-3 bg-green-500 hover:bg-green-600 rounded-lg text-lg font-semibold shadow-md">
+                     Play Chess
+                </a>
+            <% } else { %>
+                <!-- Not logged in -->
+                <a href="/user/login"
+                   class="px-8 py-3 bg-red-500 hover:bg-red-600 rounded-lg text-lg font-semibold shadow-md">
+                     Login to Play
+                </a>
+            <% } %>
+
+            <!-- Spectator always allowed -->
+            <a href="/spectate"
+               class="px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-lg text-lg font-semibold shadow-md">
+                 Spectator Mode
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+
+</html>
